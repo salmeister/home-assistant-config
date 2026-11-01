@@ -424,6 +424,8 @@
     - platform: state
       entity_id: binary_sensor.salmob2_interactive
     - platform: state
+      entity_id: sensor.salmob2_last_used_app
+    - platform: state
       entity_id: sensor.salmob2_last_update_trigger
       to:
         - android.intent.action.ACTION_SHUTDOWN
@@ -436,7 +438,14 @@
       state: >-
         {% set i = states.binary_sensor.salmob2_interactive %}
         {% set t = states.sensor.salmob2_last_update_trigger %}
+        {% set app = states('sensor.salmob2_last_used_app') %}
+        {% set excluded = ['com.google.android.apps.nexuslauncher',
+                   'com.android.systemui',
+                   'com.google.android.dialer',
+                   'com.google.android.apps.maps'] %}
         {% if not is_state('binary_sensor.salmob2_interactive', 'on') %}
+          false
+        {% elif app in excluded %}
           false
         {% elif t is none or not has_value('sensor.salmob2_last_update_trigger') %}
           true
@@ -478,6 +487,8 @@
     - platform: state
       entity_id: binary_sensor.salmob5_interactive
     - platform: state
+      entity_id: sensor.salmob5_last_used_app
+    - platform: state
       entity_id: sensor.salmob5_last_update_trigger
       to:
         - android.intent.action.ACTION_SHUTDOWN
@@ -490,7 +501,14 @@
       state: >-
         {% set i = states.binary_sensor.salmob5_interactive %}
         {% set t = states.sensor.salmob5_last_update_trigger %}
+        {% set app = states('sensor.salmob5_last_used_app') %}
+        {% set excluded = ['com.google.android.apps.nexuslauncher',
+                   'com.android.systemui',
+                   'com.google.android.dialer',
+                   'com.google.android.apps.maps'] %}
         {% if not is_state('binary_sensor.salmob5_interactive', 'on') %}
+          false
+        {% elif app in excluded %}
           false
         {% elif t is none or not has_value('sensor.salmob5_last_update_trigger') %}
           true
