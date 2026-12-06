@@ -90,3 +90,6 @@ lsiopy/
 .ssh/
 bin/
 core
+
+# Local editor/HA backups next to blueprints
+*.bak*

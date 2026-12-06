@@ -116,4 +116,4 @@ sequence:
       target:
         entity_id: '{{ lights }}'
       data:
-        color_temp: '{{ color_temp }}'
+        color_temp_kelvin: '{{ (1000000 / (color_temp | float(153))) | round(0) | int }}'
