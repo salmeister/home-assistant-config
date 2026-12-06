@@ -1947,17 +1947,17 @@
       - action: script.turn_on
         data: {}
         target:
-          entity_id: script.basement_main_to_dim_modify_active_lights
+          entity_id: script.basement_to_dim_modify_active_lights
       already_on_not_bright_1x:
       - action: script.turn_on
         data: {}
         target:
-          entity_id: script.basement_main_to_bright_modify_active_lights
+          entity_id: script.basement_to_bright_modify_active_lights
       on_2x:
       - action: script.turn_on
         data: {}
         target:
-          entity_id: script.basement_main_step_up_brightness_modify_active_lights
+          entity_id: script.basement_step_up_brightness_modify_active_lights
       off_1x:
       - action: light.turn_off
         data: {}
@@ -1967,7 +1967,7 @@
       - action: script.turn_on
         data: {}
         target:
-          entity_id: script.basement_main_step_up_brightness_modify_active_lights_2
+          entity_id: script.basement_step_down_brightness_modify_active_lights
 - id: '1659723616359'
   alias: Turn Off Basement Color Loop
   description: ''

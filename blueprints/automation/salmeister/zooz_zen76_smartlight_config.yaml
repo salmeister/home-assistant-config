@@ -122,94 +122,94 @@ trigger:
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 001
+    property_key: "001"
     value: KeyPressed
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 002
+    property_key: "002"
     value: KeyPressed
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 001
+    property_key: "001"
     value: KeyPressed2x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 002
+    property_key: "002"
     value: KeyPressed2x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 001
+    property_key: "001"
     value: KeyPressed3x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 002
+    property_key: "002"
     value: KeyPressed3x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 001
+    property_key: "001"
     value: KeyPressed4x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 002
+    property_key: "002"
     value: KeyPressed4x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 001
+    property_key: "001"
     value: KeyPressed5x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 002
+    property_key: "002"
     value: KeyPressed5x
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 001
-    value: KeyHeld
+    property_key: "001"
+    value: KeyHeldDown
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 002
-    value: KeyHeld
+    property_key: "002"
+    value: KeyHeldDown
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 001
+    property_key: "001"
     value: KeyReleased
     node_id: !input 'node_id'
 - platform: event
   event_type: zwave_js_value_notification
   event_data:
-    label: Scene 002
+    property_key: "002"
     value: KeyReleased
     node_id: !input 'node_id'
 action:
 - variables:
     target_light: !input 'target_light'
-    scene_label: '{{ trigger.event.data.label }}'
+    scene_key: '{{ trigger.event.data.property_key }}'
     scene_value: '{{ trigger.event.data.value }}'
 - choose:
-  - conditions: '{{ scene_label == ''Scene 001'' and scene_value == ''KeyPressed''
+  - conditions: '{{ scene_key == ''001'' and scene_value == ''KeyPressed''
       }}'
     sequence:
     - choose:
@@ -234,7 +234,7 @@ action:
           entity_id: !input 'target_light'
           state: 'off'
         sequence: !input 'on_1x'
-  - conditions: '{{ scene_label == ''Scene 002'' and scene_value == ''KeyPressed''
+  - conditions: '{{ scene_key == ''002'' and scene_value == ''KeyPressed''
       }}'
     sequence:
     - choose:
@@ -243,37 +243,37 @@ action:
           entity_id: !input 'target_light'
           state: 'on'
         sequence: !input 'off_1x'
-  - conditions: '{{ scene_label == ''Scene 001'' and scene_value == ''KeyPressed2x''
+  - conditions: '{{ scene_key == ''001'' and scene_value == ''KeyPressed2x''
       }}'
     sequence: !input 'on_2x'
-  - conditions: '{{ scene_label == ''Scene 002'' and scene_value == ''KeyPressed2x''
+  - conditions: '{{ scene_key == ''002'' and scene_value == ''KeyPressed2x''
       }}'
     sequence: !input 'off_2x'
-  - conditions: '{{ scene_label == ''Scene 001'' and scene_value == ''KeyPressed3x''
+  - conditions: '{{ scene_key == ''001'' and scene_value == ''KeyPressed3x''
       }}'
     sequence: !input 'on_3x'
-  - conditions: '{{ scene_label == ''Scene 002'' and scene_value == ''KeyPressed3x''
+  - conditions: '{{ scene_key == ''002'' and scene_value == ''KeyPressed3x''
       }}'
     sequence: !input 'off_3x'
-  - conditions: '{{ scene_label == ''Scene 001'' and scene_value == ''KeyPressed4x''
+  - conditions: '{{ scene_key == ''001'' and scene_value == ''KeyPressed4x''
       }}'
     sequence: !input 'on_4x'
-  - conditions: '{{ scene_label == ''Scene 002'' and sscene_value == ''KeyPressed4x''
+  - conditions: '{{ scene_key == ''002'' and scene_value == ''KeyPressed4x''
       }}'
     sequence: !input 'off_4x'
-  - conditions: '{{ scene_label == ''Scene 001'' and scene_value == ''KeyPressed5x''
+  - conditions: '{{ scene_key == ''001'' and scene_value == ''KeyPressed5x''
       }}'
     sequence: !input 'on_5x'
-  - conditions: '{{ scene_label == ''Scene 002'' and scene_value == ''KeyPressed5x''
+  - conditions: '{{ scene_key == ''002'' and scene_value == ''KeyPressed5x''
       }}'
     sequence: !input 'off_5x'
-  - conditions: '{{ scene_label == ''Scene 001'' and scene_value == ''KeyHeld'' }}'
+  - conditions: '{{ scene_key == ''001'' and scene_value == ''KeyHeldDown'' }}'
     sequence: !input 'on_held'
-  - conditions: '{{ scene_label == ''Scene 002'' and scene_value == ''KeyHeld'' }}'
+  - conditions: '{{ scene_key == ''002'' and scene_value == ''KeyHeldDown'' }}'
     sequence: !input 'off_held'
-  - conditions: '{{ scene_label == ''Scene 001'' and scene_value == ''KeyReleased''
+  - conditions: '{{ scene_key == ''001'' and scene_value == ''KeyReleased''
       }}'
     sequence: !input 'on_released'
-  - conditions: '{{ scene_label == ''Scene 002'' and scene_value == ''KeyReleased''
+  - conditions: '{{ scene_key == ''002'' and scene_value == ''KeyReleased''
       }}'
     sequence: !input 'off_released'
